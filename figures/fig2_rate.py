@@ -15,7 +15,7 @@ from matplotlib.patches import Patch
 import left_out
 from style import FS, GRID_LW, save, apply_style, GROUP_COLOR, SCOPE_LABEL, SCOPE_ORDER, TYPE_LABEL, TYPE_SCALE, marker_for, INK, MUTED, GRID, plot_path, legend_top
 
-TASK_BAND = (2.0, 5.0)  # deg/s from the task sheet
+TASK_BAND = (2.0, 5.0)  # deg/s, the rotation range assumed at the start of the project
 # A period only shows when at least 1.2 cycles fit in a track (smallest in the pull: 1.21, Fig 6), so the
 # upper limit is 1.2 x 360 / L_max. 95% of periods have at least 1.9 cycles, so 1.9 is the typical case.
 # Same factor as the detection limit formulas on the Light curve tab.

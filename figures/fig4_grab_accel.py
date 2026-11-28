@@ -1,10 +1,6 @@
-"""Fig 4: rotation rate against the grab-point distance from the spin axis, with lines of equal centripetal
-acceleration a = omega^2 r_perp.
+"""Fig 4: rotation rate against r_perp, with lines of equal centripetal acceleration. See figures/README.md.
 
-A servicer holding station beside the grab point needs a thrust of (its mass) x omega^2 r_perp, so each
-acceleration line is a thrust per kg of servicer. Each object is drawn as a range from r_perp low (spin
-about the long axis) to r_perp high (highest z, largest ring), at its latest-year rate, or at its detection
-limit with an arrow down if it has no period. Needs the Excel save like fig1 (r_perp values are formulas).
+    py fig4_grab_accel.py ..\\HARMONIA_data_v1.xlsx
 """
 import argparse
 
@@ -143,7 +139,7 @@ def main():
     save(fig, a.out)
     print("Saved", a.out)
 
-    # a = omega^2 r_perp for the memo (mm/s^2), measured objects only
+    # a = omega^2 r_perp (mm/s^2), measured objects only
     m = M[M["meas"]]
     wr = np.radians(m["w"])
     acc_lo, acc_hi = (wr ** 2 * m[LO] * 1000), (wr ** 2 * m[HI] * 1000)

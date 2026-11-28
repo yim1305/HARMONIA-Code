@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this dataset or code, please cite it using the metadata below."
+title: "HARMONIA target dataset: rotation rates and grab-point geometry of defunct LEO satellites"
+type: dataset
+version: "1.0"
+authors:
+  - family-names: Jindamai
+    given-names: Krittin
+    affiliation: "University of Florida"
+repository-code: "https://github.com/yim1305/HARMONIA-Code"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - active debris removal
+  - defunct satellites
+  - rotation rate
+  - light curves
+  - Mini-MegaTORTORA

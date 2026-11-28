@@ -15,7 +15,7 @@ color_total = [0 0 0]; % black
 R1 = R_earth + alt1;
 R2 = R_earth + alt2;
 v1 = sqrt(mu/R1); % m/s
-% for our range
+% 400 to 1200 km
 R_range = linspace(R1,R2,N);
 R_ratio_store = R_range/R1;
 [delta_v1_store, delta_v2_store] = delta_v_calc(mu,R1,R_range);
@@ -30,8 +30,7 @@ delta_v1_store2 = delta_v1_store2/v1;
 delta_v2_store2 = delta_v2_store2/v1;
 delta_v_store2 = delta_v1_store2 + delta_v2_store2;
 %% Plot
-% I'm plotting delta v / v1 for both ranges
-% because raw delta v changes with different initial radius and the magnitude of delta v would differ
+% delta v / v1, so the curves don't depend on the starting radius
 figure(1);
 plot(R_ratio_store,delta_v1_store, '--', 'Color', color_dv1, 'LineWidth', 1.5);
 hold on;

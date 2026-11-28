@@ -1,9 +1,4 @@
-"""The one list of folds left out of the figures (mmt_rotation/left_out_folds.csv).
-
-Every figure that uses MMT periods reads the list through here, so they all drop the same tracks. To leave
-out another fold, add a row to the CSV (dates are inclusive) and rerun the figures. The reasons come from
-the Factor-of-2 comments column on the Light curve tab.
-"""
+"""Reads mmt_rotation/left_out_folds.csv, the one list of folds every figure leaves out."""
 from pathlib import Path
 
 import pandas as pd

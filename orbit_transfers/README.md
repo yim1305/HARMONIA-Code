@@ -1,20 +1,22 @@
-# HARMONIA Week 1: Hohmann and HCW plots
+# HARMONIA orbit transfers: Hohmann and HCW plots
 
-Two MATLAB scripts, `hohmann.m` and `hcw.m`. Open one, press Run, and it makes its figures and saves them as PNGs in the `figures` folder. You need MATLAB R2020a or newer. No toolboxes.
+Background plots for how a servicer reaches a defunct satellite (the client): `hohmann.m` for the transfer between orbits and `hcw.m` for the close-range motion. These are not part of the dataset itself.
+
+Open either script in MATLAB, press Run, and it makes its figures and saves them as PNGs in the `figures` folder. You need MATLAB R2020a or newer. No toolboxes.
 
 ## hohmann.m
 
 This one answers: how much ΔV does it cost to move from one circular orbit to another with a Hohmann transfer?
 
-A Hohmann transfer is two burns. The first puts you on an ellipse that touches both orbits, and the second circularizes you at the target. I got the burn sizes from the vis-viva equation (the speed on the ellipse at each end, minus the circular speed at that end).
+A Hohmann transfer is two burns. The first puts you on an ellipse that touches both orbits, and the second circularizes you at the target. The burn sizes come from the vis-viva equation (the speed on the ellipse at each end, minus the circular speed at that end).
 
-I plot ΔV divided by v₁ against the radius ratio R = r₂/r₁, where v₁ is the circular speed at the starting orbit. Dividing by v₁ matters because the raw ΔV depends on where you start, but the divided version is the same curve for any starting orbit.
+The plots show ΔV divided by v₁ against the radius ratio R = r₂/r₁, where v₁ is the circular speed at the starting orbit. Dividing by v₁ matters because the raw ΔV depends on where you start, but the divided version is the same curve for any starting orbit.
 
 - **hohmann_partial.png:** the HARMONIA range, from a 400 km orbit out to 1,200 km. It shows both burns and the total. The burns are drawn with different colors and line styles (orange dashed and blue dash-dot) so they can be told apart, and the total is black. Going from 400 km to 1,200 km costs about 416 m/s in total.
 
   ![hohmann_partial.png](figures/hohmann_partial.png)
 
-- **hohmann_full.png:** the same curves for ratios from 1 up to 11.94. I stop at 11.94 because past that a bi-elliptic transfer becomes cheaper than Hohmann. The log axis is labeled at 1, 2, 3, 5 and 10.
+- **hohmann_full.png:** the same curves for ratios from 1 up to 11.94. It stops at 11.94 because past that a bi-elliptic transfer becomes cheaper than Hohmann. The log axis is labeled at 1, 2, 3, 5 and 10.
 
   ![hohmann_full.png](figures/hohmann_full.png)
 
@@ -27,11 +29,11 @@ I plot ΔV divided by v₁ against the radius ratio R = r₂/r₁, where v₁ is
 
 This one answers: once the servicer is close to the client, how does it move relative to the client?
 
-I used the Hill-Clohessy-Wiltshire (HCW) equations. They describe the servicer's position relative to the client in a frame that sits on the client and rotates with its orbit. In that frame, x is radial (up, away from Earth) and y is along-track (the direction of travel). The client is on a circular orbit at 500 km, and I only look at the in-plane motion.
+The script uses the Hill-Clohessy-Wiltshire (HCW) equations. They describe the servicer's position relative to the client in a frame that sits on the client and rotates with its orbit. In that frame, x is radial (up, away from Earth) and y is along-track (the direction of travel). The client is on a circular orbit at 500 km, and only the in-plane motion is modeled.
 
-The HCW equations can be written as a matrix that takes the starting state [x, y, xdot, ydot] straight to the state at any later time. So for each case I pick a starting state, apply the matrix at every time step, and plot y against x.
+The HCW equations can be written as a matrix that takes the starting state [x, y, xdot, ydot] straight to the state at any later time. So for each case the script picks a starting state, applies the matrix at every time step, and plots y against x.
 
-I plotted three families. In each, one thing changes and everything else stays fixed:
+There are three families. In each, one thing changes and everything else stays fixed:
 
 - **Family 1:** the starting radial offset x₀ changes (50 to 500 m), and the along-track velocity is set to -2n·x₀. That is the condition for no drift, so each path is a closed ellipse that is twice as long as it is tall.
 - **Family 2:** x₀ stays at 100 m and the along-track velocity is scaled to 0.8 up to 1.2 times that no-drift value. Anything off 1.0 drifts along-track, and the further off, the faster it drifts.

@@ -44,5 +44,7 @@ def read_master(path):
 
 def read_tracks(path):
     t = pd.read_csv(path, parse_dates=["date"])
+    # the MMT snapshot leaves the name blank on some 2024 and 2025 tracks, so fill it from the same object's other tracks
+    t["name"] = t.groupby("norad_id")["name"].transform(lambda s: s.ffill().bfill())
     t["dec"] = t.date.dt.year + (t.date.dt.dayofyear - 0.5) / 365.25
     return t

@@ -31,7 +31,7 @@ py -m pip install -r requirements.txt
 | `mmt_years.py` | Pulls and plots chosen NORAD IDs for a range of years into a separate pull folder |
 | `fill_lightcurve.py` | Copies `mmt_summary.csv` into the Light curve tab of the workbook (makes a backup first) |
 | `left_out_folds.csv` | The folds every figure leaves out, with the reason (see Method below and `figures/README.md`) |
-| `archive/` | The older versions used for the week 2 pulls |
+| `archive/` | Older script versions, used for the first three pulls (17 and 18 Oct 2026) |
 
 ## Running a pull
 
@@ -41,7 +41,7 @@ From the `mmt_rotation` folder in PowerShell:
 $ids = "47858 7924 ...".Split(" ")   # NORAD IDs from the Master tab (full list in data/pull_2026-10-24/mmt_pull_info.txt)
 py mmt_check.py @ids --out data/pull_YYYY-MM-DD
 py mmt_plot.py @ids --summary data/pull_YYYY-MM-DD/mmt_summary.csv --out data/pull_YYYY-MM-DD/plots
-py fill_lightcurve.py ..\..\HARMONIA_data_v2.xlsx data\pull_YYYY-MM-DD\mmt_summary.csv
+py fill_lightcurve.py ..\HARMONIA_data_v1.xlsx data\pull_YYYY-MM-DD\mmt_summary.csv
 ```
 
 Close the workbook in Excel before the last step. Use a new `data/pull_YYYY-MM-DD` folder for each
@@ -73,13 +73,14 @@ own; it overrides `--summary`.
   2018-2023 for this reason; see its notes and `data/pull_2026-10-30_23940_2023-2024`.
 - The plots use the same year and show the latest 5 tracks from it. With `--summary` the year comes
   from the saved summary, and the script warns if the snapshot now has a different number of tracks.
+- Folding a light curve at a period P overlays each cycle on the next, so the true period gives a clean, repeating shape.
 - Factor-of-2 check: in the panel folded at P, two unequal peaks per cycle means P is the full
   rotation. One clean peak means the real period could be 2P (compare with the 2P panel).
-- I also fold-checked every big jump between years with `mmt_years.py` (the `pull_2026-10-31_*`
+- Every big jump between years was also fold-checked with `mmt_years.py` (the `pull_2026-10-31_*`
   folders). Only two were fold errors: DMSP F12 Dec 2016 to Jan 2017 (too long) and TOMS-EP Aug 2016
-  (half the real period). The rest are real spin-ups or slow-downs. What I decided for each one is in
-  the Factor-of-2 comments column of the Light curve tab. Where I couldn't tell, I listed the
-  candidate periods there instead of picking one.
+  (half the real period). The rest are real spin-ups or slow-downs. The call for each one is in
+  the Factor-of-2 comments column of the Light curve tab. Where the fold check can't tell, the
+  candidate periods are listed there instead of one.
 - Left-out folds: the two fold errors above, the Nimbus 7 Jul 2018 track (doesn't fold cleanly) and
   the TOMS-EP 2024-2025 harmonics are listed in `left_out_folds.csv`. Every figure reads that one
   list, so they all leave out the same tracks. It doesn't change the workbook values.
@@ -100,8 +101,9 @@ own; it overrides `--summary`.
 `mmt_tracks.csv` (one row per track): `norad_id`, `name`, `date`, `year`, `period_s`, `deg_per_s`,
 `has_period`, `track_length_s`, `n_points`, `pulled_utc`, `snapshot_revision`, `snapshot_last_modified`.
 In every pull the snapshot left `name` blank for tracks from 2024 and 2025 (169 in the 24 Oct pull and 28
-in the other pulls). These names are filled in from each object's other tracks. Every script matches
-tracks on `norad_id`, not `name`.
+in the other pulls). The CSVs are kept as pulled, and `read_tracks` in `figures/common.py` fills these
+names from each object's other tracks when it loads them. Every script matches tracks on `norad_id`, not
+`name`.
 
 `mmt_summary.csv` (one row per object): track counts (total, with and without a period), first and
 last track date, `last_track_year`, track length median/min/max, `latest_year`,
@@ -123,5 +125,5 @@ mmt_rotation/
     ├── pull_2026-10-24/          pull used for the dataset (CSVs, pull info, plots/)
     ├── pull_2026-10-30_23940_*   TOMS-EP 2023-2024 check
     ├── pull_2026-10-31_*         fold checks for the spin-ups and x2 jumps (one folder per object)
-    └── archive/                  the three week 2 pulls
+    └── archive/                  the first three pulls (17 and 18 Oct 2026)
 ```

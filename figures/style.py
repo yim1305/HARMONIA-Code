@@ -2,7 +2,7 @@ from pathlib import Path
 
 import matplotlib as mpl
 
-# every figure is saved here; last week's versions are in plots/archive
+# every figure is saved here
 PLOTS = Path(__file__).resolve().parent / "plots"
 
 
@@ -42,7 +42,7 @@ def marker_for(obj_type):
 
 
 # One set of font sizes (pt) for every figure. Every PNG is saved exactly FIG_WIDTH wide (see save), so a
-# size here prints the same in every figure when they are placed at the same width in the memo or paper.
+# size here prints the same in every figure when they are placed at the same width in a paper.
 FIG_WIDTH = 7.0
 FS = {
     "axis": 9.0,    # axis labels

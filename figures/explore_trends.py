@@ -1,14 +1,7 @@
-"""Exploratory plots (not in the memo), saved to plots/explore/. The acceleration CDF that started here is now
-Figure 7 (fig7_accel_cdf.py).
+"""Exploratory plots (saved to plots/explore/) and the trend, sampling bias and design band numbers.
+See figures/README.md.
 
-  explore_tau_vs_properties.png spin-down e-folding time tau against mass, mean altitude and bus height
-  explore_rate_vs_size.png      latest-year rotation rate against mass and bus height
-
-It also prints the numbers used in the memo: the rank correlations (Spearman's rho) of tau and rate against
-size, the objects that went quiet (no period in their last 2+ years), and the brightness and size check for the
-sampling bias.
-
-    py explore_trends.py ..\\..\\HARMONIA_data_v2.xlsx ..\\mmt_rotation\\data\\pull_2026-10-24\\mmt_tracks.csv
+    py explore_trends.py ..\\HARMONIA_data_v1.xlsx ..\\mmt_rotation\\data\\pull_2026-10-24\\mmt_tracks.csv
 """
 import argparse
 

@@ -1,6 +1,6 @@
 # HARMONIA figures
 
-The scripts that make figures 1 to 7 for the dataset. They read straight from the workbook and the MMT pull, so if the data changes I just rerun them and the figures update. Each one saves a 300 dpi PNG into `plots/` that is exactly 7 in wide (full page width).
+The scripts that make figures 1 to 7 for the dataset. They read straight from the workbook and the MMT pull, so rerunning them after a data change updates every figure. Each one saves a 300 dpi PNG into `plots/` that is exactly 7 in wide (full page width).
 
 ## What's in this folder
 
@@ -14,14 +14,13 @@ figures/
 ├── fig6_detection.py        Fig 6: period found vs track length (what MMT can measure)
 ├── fig7_accel_cdf.py        Fig 7: share of objects at or below each grab-point acceleration
 ├── table1_rp_width.py       Table 1: which input sets the r⊥ width
-├── explore_trends.py        exploratory plots (plots/explore/) and the Trends, Sampling Bias and Recommendation numbers
+├── explore_trends.py        exploratory plots (plots/explore/) and the trend, sampling bias and design band numbers
 ├── style.py                 fonts and font sizes, colors, markers, legend style, and how plots are saved
 ├── common.py                reads the workbook and the tracks CSV (figs 3 to 6)
 ├── left_out.py              reads the list of left-out folds (figs 2, 3, 5, 6)
-├── tables/                  CSVs of the memo tables
+├── tables/                  Table 1 as a CSV
 └── plots/                   the current PNGs
-    ├── explore/             exploratory PNGs from explore_trends.py
-    └── archive/             the Week 6 PNGs, from before the 13 Nov 2026 style update
+    └── explore/             exploratory PNGs from explore_trends.py
 ```
 
 ## Style
@@ -34,8 +33,8 @@ All seven figures follow the same rules so they look like one set in the paper:
 - Same colors for scope everywhere (blue in scope, orange near scope, green out of range, gray reference), circles for satellites and triangles for rocket bodies. Fig 7 doesn't split by scope, so it uses black and dark gray instead of the scope colors.
 - Grid lines are the same light gray and 0.4 pt wide (`GRID_LW`) wherever a figure has them.
 - Axis labels are "Quantity, symbol (unit)", e.g. "Rotation rate, ω (°/s)". Log axes show plain numbers and no minor ticks.
-- The gray band is always the 2 to 5 °/s range from the task sheet, and left-out folds are always hollow.
-- Figure text only describes what's shown, for a reader with no project context: no internal terms like "task sheet", "fold", "track" or "in scope". The legend says "Assumed rotation range", "Excluded period", "Light curve" and "Within mass and orbit limits" instead; the caption explains the rest.
+- The gray band is always the 2 to 5 °/s rotation range assumed at the start of the project, shown for comparison. Left-out folds are always hollow.
+- Figure text only describes what's shown, for a reader with no project context: so it avoids terms like "fold", "track" or "in scope". The legend says "Assumed rotation range", "Excluded period", "Light curve" and "Within mass and orbit limits" instead; the caption explains the rest.
 
 ## Setup
 
@@ -51,7 +50,7 @@ py -m pip install -r ..\mmt_rotation\requirements.txt
 2. From this folder in PowerShell (the paths are in variables so there's only one place to change if the workbook gets renamed):
 
 ```powershell
-$wb = "..\..\HARMONIA_data_v2.xlsx"
+$wb = "..\HARMONIA_data_v1.xlsx"
 $tr = "..\mmt_rotation\data\pull_2026-10-24\mmt_tracks.csv"
 
 py fig1_rp.py $wb
@@ -80,7 +79,7 @@ The PNGs always go to `plots/`, wherever you run the scripts from. Add `--out pa
 
 ### Fig 1: grab-point distance (`fig1_rp.py` → `fig1_rp.png`)
 
-Each row is one object. The line runs from r⊥ low (left end, spin about the long axis) to r⊥ high (right end, highest z and largest ring). Both ends are measured **from the spin axis**. The filled dot is r_P full, measured **from the center of mass**. A ring marks the likely spin state, which I only have for the objects with published moments of inertia (Nimbus and Landsat 1).
+Each row is one object. The line runs from r⊥ low (left end, spin about the long axis) to r⊥ high (right end, highest z and largest ring). Both ends are measured **from the spin axis**. The filled dot is r_P full, measured **from the center of mass**. A ring marks the likely spin state, which is only known for the objects with published moments of inertia (Nimbus and Landsat 1).
 
 Rows are grouped by bus family from the Master tab; a design with only one object goes under "Single designs". Color is scope (In scope, Near scope, Out of range) and shape is object type (circle = satellite, triangle = rocket body). Reference and Not intact objects aren't shown, and anything without r_P yet is left out with its name printed.
 
@@ -90,7 +89,7 @@ Rows are grouped by bus family from the Master tab; a design with only one objec
 
 Faint points are single MMT tracks with a period. Each object's line goes through its yearly medians, dashed across a gap of a year or more with no period. Hollow points are left-out folds (see *Left-out folds*); they aren't in the medians.
 
-Objects that never gave a period are upper limits: a dot at 1.2 × 360 / (longest track) with an arrow down, since the real rate must be slower (see *Detection limit*). Their names hang off one line at the bottom, and objects at the same x share a label. The gray band is the 2 to 5 °/s range from the task sheet.
+Objects that never gave a period are upper limits: a dot at 1.2 × 360 / (longest track) with an arrow down, since the real rate must be slower (see *Detection limit*). Their names hang off one line at the bottom, and objects at the same x share a label. The gray band is the assumed 2 to 5 °/s range (see *Style*).
 
 ![fig2_rate.png](plots/fig2_rate.png)
 
@@ -118,7 +117,7 @@ Period found against track length for every track with a period. A period only s
 
 ### Fig 7: grab-point acceleration CDF (`fig7_accel_cdf.py` → `fig7_accel_cdf.png`)
 
-The share of objects at or below each centripetal acceleration at the grab point, a = ω²r⊥. Read across from the acceleration a servicer can sustain to get the share of objects it can stay beside. Measured objects are drawn twice, at r⊥ high (solid) and r⊥ low (dashed), with the range between them shaded. Objects with no period are drawn at their detection limit with r⊥ high, so their line is an upper bound. Reference and not-intact objects are left out, as in Fig 4, which is why it shows 19 measured and 20 no-period objects. The script prints the range and percentiles used in the memo text.
+The share of objects at or below each centripetal acceleration at the grab point, a = ω²r⊥. Read across from the acceleration a servicer can sustain to get the share of objects it can stay beside. Measured objects are drawn twice, at r⊥ high (solid) and r⊥ low (dashed), with the range between them shaded. Objects with no period are drawn at their detection limit with r⊥ high, so their line is an upper bound. Reference and not-intact objects are left out, as in Fig 4, which is why it shows 19 measured and 20 no-period objects. The script also prints the range and percentiles.
 
 ![fig7_accel_cdf.png](plots/fig7_accel_cdf.png)
 
@@ -130,16 +129,16 @@ Shows which input sets most of each object's width, r⊥ high − r⊥ low. Each
 - CoM height band: z min to z max, √(z max² + (d/2)²) − √(z min² + (d/2)²)
 - Ring: ring min to ring max, √(z² + (d max/2)²) − √(z² + (d min/2)²), zero where the ring is known
 
-The CoM band and the ring are tested with spin about a transverse axis, since z doesn't change r⊥ for spin about the long axis. The largest swing is the main input. One row per bus family, in the same order as Fig 1. The script also prints the CoM band each Nimbus and Landsat object would have with the default band, for the memo text.
+The CoM band and the ring are tested with spin about a transverse axis, since z doesn't change r⊥ for spin about the long axis. The largest swing is the main input. One row per bus family, in the same order as Fig 1. The script also prints the CoM band each Nimbus and Landsat object would have with the default band.
 
-## Memo numbers (`explore_trends.py`)
+## Trend and design band numbers (`explore_trends.py`)
 
-Besides the two exploratory plots, the script prints the numbers the memo's Trends, Sampling Bias and Recommendation use. The rank correlations are Spearman's ρ, with tied values given their average rank. It prints five blocks:
+Besides the two exploratory plots, the script prints the numbers behind the spin-down trends, the sampling bias check and the recommended design bands. The rank correlations are Spearman's ρ, with tied values given their average rank. It prints five blocks:
 
 - **tau vs size:** τ of the 8 spin-down fits in Fig 3 against dry mass, mean altitude and bus height
 - **rate vs size:** latest-year rate of the 19 measured objects against dry mass and bus height
 - **objects with no period in their last 2+ years:** last year with a period, last year with any track, last rate, the detection limit of the later tracks, and whether the object was spinning down (with its Fig 3 fit extended to the last observed year), steady or speeding up, or had only one year of periods. It then groups them: slowed below the limit (the fit, or the last rate if there is no fit, ends below the limit), went quiet while still measurable (it ends above the limit), or one year of periods
-- **recommended bands:** how many objects (in scope, all 40) and bus geometries the memo's r⊥ and rotation rate bands cover, and how many objects are at or below each acceleration level in Table 2 (15, 100, 300 and 710 mm/s² at r⊥ high), with the measured objects listed from lowest to highest a. The bands (`R_BAND`, `SLOW`, `FAST`) and levels (`A_LEVELS`) are set at the top of the script.
+- **recommended bands:** how many objects (in scope, all 40) and bus geometries the recommended r⊥ and rotation rate bands cover, and how many objects are at or below each acceleration level (15, 100, 300 and 710 mm/s² at r⊥ high), with the measured objects listed from lowest to highest a. The bands (`R_BAND`, `SLOW`, `FAST`) and levels (`A_LEVELS`) are set at the top of the script.
 - **brightness and size:** for the 39 objects with MMT data, the number of tracks, the share of tracks with a period and the longest track, each against mean altitude, bus height and dry mass
 
 ## Detection limit
@@ -153,7 +152,7 @@ The factors are `CYCLES` and `CYCLES_TYPICAL` at the top of `fig2_rate.py`. The 
 
 ## Left-out folds
 
-The folds I leave out are listed once, in `../mmt_rotation/left_out_folds.csv` (NORAD ID, date range, reason). Figs 2, 3, 5 and 6 all read it through `left_out.py`, so they always drop the same tracks:
+The left-out folds are listed once, in `../mmt_rotation/left_out_folds.csv` (NORAD ID, date range, reason). Figs 2, 3, 5 and 6 all read it through `left_out.py`, so they always drop the same tracks:
 
 | Object | Left out | Why |
 |---|---|---|

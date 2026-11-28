@@ -1,21 +1,8 @@
-"""Copy an MMT pull (mmt_summary.csv) into the Light curve tab of the HARMONIA workbook.
+"""Copy an MMT pull (mmt_summary.csv) into the Light curve tab of the workbook. See README.md.
 
-    py fill_lightcurve.py ..\\..\\HARMONIA_data_vN.xlsx data\\pull_2026-10-24\\mmt_summary.csv
+    py fill_lightcurve.py ..\\HARMONIA_data_v1.xlsx data\\pull_2026-10-24\\mmt_summary.csv
 
-Close the workbook in Excel first. Rows are matched by NORAD ID. Only the MMT columns listed in
-FIELDS are written; periods, factor-of-2 calls, confidence and notes are left alone. An object that
-is on the Master tab but not on the Light curve tab gets a new row with its formulas. A backup copy
-of the workbook is saved before writing.
-
-Rows marked "Yes" in the "Latest-year values set by hand" column keep their latest-year columns
-(latest year, tracks in that year, median period in that year): the script still updates their
-track counts, track lengths and pull dates, but never overwrites those three. Use it when the
-latest-year value was replaced by hand (for example TOMS-EP, where the 2024-2025 periods are
-harmonics). Clear the mark to let the pull overwrite them again.
-
-Columns are found by their header text in row 1 (Light curve) and row 11 (Master), not by letter,
-so adding or moving columns in the workbook does not break this script. If a header is renamed,
-the script stops and names the missing header.
+Close the workbook in Excel first. A backup copy is saved before writing.
 """
 import argparse
 import shutil

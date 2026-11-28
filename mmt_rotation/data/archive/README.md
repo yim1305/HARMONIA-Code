@@ -1,4 +1,4 @@
-# Week 2 pulls
+# First pulls (17 and 18 Oct 2026)
 
 The first three pulls, made with the old scripts in `../../archive/` before the pull date,
 snapshot version and track lengths were saved. Kept for reference only; the dataset uses
