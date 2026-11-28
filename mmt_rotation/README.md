@@ -73,7 +73,8 @@ own; it overrides `--summary`.
   2018-2023 for this reason; see its notes and `data/pull_2026-10-30_23940_2023-2024`.
 - The plots use the same year and show the latest 5 tracks from it. With `--summary` the year comes
   from the saved summary, and the script warns if the snapshot now has a different number of tracks.
-- Folding a light curve at a period P overlays each cycle on the next, so the true period gives a clean, repeating shape.
+- Folding a light curve at a period P overlays each cycle on the next. At the right period the cycles line up, but half
+  the period can line up too when both halves of a rotation look alike, which is what the factor-of-2 check catches.
 - Factor-of-2 check: in the panel folded at P, two unequal peaks per cycle means P is the full
   rotation. One clean peak means the real period could be 2P (compare with the 2P panel).
 - Every big jump between years was also fold-checked with `mmt_years.py` (the `pull_2026-10-31_*`

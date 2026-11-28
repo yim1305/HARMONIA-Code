@@ -1,0 +1,19 @@
+{
+  "title": "HARMONIA target dataset: rotation rates and grab-point geometry of defunct LEO satellites",
+  "upload_type": "dataset",
+  "description": "<p>The HARMONIA target dataset covers 44 defunct satellites in low Earth orbit that a servicing spacecraft could capture. For each object it gives the rotation rate from Mini-MegaTORTORA light curves, the dry mass, and the grab-point geometry. The repository also includes the scripts that pull and check the light curves and make the dataset figures. The dataset is under CC BY 4.0 and the code is under the MIT License (see LICENSE and LICENSE-DATA).</p>",
+  "creators": [
+    {
+      "name": "Jindamai, Krittin",
+      "affiliation": "University of Florida"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "keywords": [
+    "active debris removal",
+    "defunct satellites",
+    "rotation rate",
+    "light curves",
+    "Mini-MegaTORTORA"
+  ]
+}

@@ -8,9 +8,7 @@ authors:
     given-names: Krittin
     affiliation: "University of Florida"
 repository-code: "https://github.com/yim1305/HARMONIA-Code"
-license:
-  - MIT
-  - CC-BY-4.0
+license: CC-BY-4.0
 keywords:
   - active debris removal
   - defunct satellites
